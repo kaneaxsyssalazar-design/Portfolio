@@ -1,38 +1,115 @@
-.App {
-  text-align: center;
+:root {
+  --navy: #1b2a41;
+  --white: #f7f8fa;
+  --saffron: #f2b134;
+  --steel: #5c6b7a;
+  --line: #d9dee5;
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+* { box-sizing: border-box; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+  html { scroll-behavior: smooth; }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--body);
+  line-height: 1.65;
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
+}
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.nav-name { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.nav a { color: var(--steel); text-decoration: none; font-weight: 500; }
+.nav a:hover { color: var(--navy); text-decoration: underline; text-decoration-color: var(--saffron); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+.section { padding: 3.5rem 0; scroll-margin-top: 4rem; }
+
+.section h2 {
+  margin: 0 0 1.75rem;
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Hero (HeroImage sets its own title and subtitle sizes) */
+.hero { border-bottom: 8px solid var(--saffron); }
+.hero, .hero * { font-family: var(--display); }
+
+/* About: bio plus order ticket */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+.bio { max-width: 62ch; font-size: 1.05rem; }
+.bio p { margin: 0; }
+
+.ticket {
+  padding: 1.5rem;
+  background: #fff;
+  border: 2px dashed var(--navy);
+  border-radius: 4px;
+  box-shadow: 0 10px 24px rgba(27, 42, 65, 0.12);
+}
+.ticket h3 { margin: 0 0 1rem; font-family: var(--display); font-size: 1.3rem; }
+.ticket ol { margin: 0; padding: 0; list-style: none; }
+.ticket li { display: grid; gap: 0.1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.ticket .years { font-family: var(--display); font-weight: 700; color: var(--steel); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+/* Work */
+.grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.project {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--saffron);
+  border-radius: 6px;
 }
+.project .actions { margin-top: auto; padding-top: 0.5rem; }
 
-.App-link {
-  color: #61dafb;
-}
+.tech-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.tech-list p { margin: 0; padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.footer { padding: 2.5rem 1rem; text-align: center; color: var(--steel); }
+
+@media (max-width: 800px) {
+  .about-grid { grid-template-columns: 1fr; }
 }

@@ -134,3 +134,7 @@ export const devSetup = {
     fallback: "'Courier New', monospace",
   },
 };
+export const journey = [
+  { years: '2015–2022', what: 'Line cook to sous chef in Winnipeg kitchens' },
+  { years: '2026–2027', what: 'Full-Stack Web Developer diploma, RRC Polytech' },
+];
