@@ -113,3 +113,22 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
 @media (max-width: 800px) {
   .about-grid { grid-template-columns: 1fr; }
 }
+/* Skills */
+.skills-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  margin-top: 1.5rem;
+}
+.skills-grid h3 { margin: 0 0 0.75rem; font-family: var(--display); font-size: 1.2rem; }
+
+/* Developer setup */
+.font-sample {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 4px;
+  font-size: 14px;
+}

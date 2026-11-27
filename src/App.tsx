@@ -3,6 +3,9 @@ import { Button, HeroImage, Text } from './components';
 import { basicInfo, journey } from './data/portfolio';
 import { palette } from './palette';
 import Work from './sections/Work';
+import Skills from './sections/Skills';
+import Resources from './sections/Resources';
+import DevSetup from './sections/DevSetup';
 
 const openLink = (url: string) =>
   window.open(url, '_blank', 'noopener,noreferrer');
@@ -81,6 +84,9 @@ function App() {
         </section>
 
         <Work />
+        <Skills />
+        <Resources />
+        <DevSetup />
       </main>
 
       <footer className="footer">
