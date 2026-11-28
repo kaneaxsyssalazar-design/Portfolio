@@ -1,46 +1,77 @@
-# Getting Started with Create React App
+# Kane Salazar: Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A portfolio website that showcases my course work from the Full-Stack Web Developer program at Red River College Polytech. It is a Create React App (TypeScript) site built with my own UI component library (`Button`, `Card`, `Text`, `HeroImage`) and served in production from a Docker container.
 
-## Available Scripts
+**Sections:** Basic information, Work, Skills, Resources, Developer Setup.
 
-In the project directory, you can run:
+## Run the site with Docker
 
-### `npm start`
+The site runs at **http://localhost:5575** (also http://127.0.0.1:5575).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Requirements
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/), installed and running
+- Git
 
-### `npm test`
+### Steps
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Clone the repository and open the folder:
 
-### `npm run build`
+   ```bash
+   git clone https://github.com/kaneaxsyssalazar-design/Portfolio.git
+   cd Portfolio
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+   If the project files are in a subfolder, `cd` into the folder that contains the `Dockerfile`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Build the image:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   ```bash
+   docker build -t salazar_kane_final_site .
+   ```
 
-### `npm run eject`
+3. Start the container:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+   ```bash
+   docker run -d -p 5575:5575 --name salazar_kane_coding_assignment14 salazar_kane_final_site
+   ```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Open **http://localhost:5575** in a browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Stop and remove
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+docker stop salazar_kane_coding_assignment14
+docker rm salazar_kane_coding_assignment14
+```
 
-## Learn More
+Remove the old container before running step 3 again, or Docker will report that the name is in use.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Docker details
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Item | Value |
+| --- | --- |
+| Container name | `salazar_kane_coding_assignment14` |
+| Working directory | `/salazar_kane_final_site` |
+| Port | 5575 |
+| Build | Multi-stage: Node builds the production bundle, nginx serves it |
+
+## Run without Docker (development)
+
+```bash
+npm install
+npm start
+```
+
+This opens the development server at http://localhost:3000. To create the production build yourself, run `npm run build`.
+
+## Project structure
+
+```
+src/
+  components/   UI component library (Button, Card, Text, HeroImage, ...)
+  data/         portfolio content (projects, skills, resources, setup)
+  sections/     Work, Skills, Resources, DevSetup
+  theme.ts      shared colours and breakpoints
+Dockerfile      production image
+nginx.conf
