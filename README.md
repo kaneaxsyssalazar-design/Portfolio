@@ -74,4 +74,25 @@ src/
   sections/     Work, Skills, Resources, DevSetup
   theme.ts      shared colours and breakpoints
 Dockerfile      production image
-nginx.conf
+nginx.conf      serves the build on port 5575
+```
+
+## CI/CD summary
+
+Continuous integration and continuous delivery (CI/CD) automate how code gets from my machine to a running application.
+
+1. **Commit.** Small commits are pushed to GitHub, one per feature, so every change is tracked and reviewable.
+2. **Continuous integration.** Every push to `main` starts a GitHub Actions workflow (`.github/workflows/ci.yml`). The first job installs dependencies and runs `npm run build`, which type-checks the TypeScript and creates the production bundle. If the code does not compile, the pipeline fails. In my UI component library repo, formatting (Prettier), linting (ESLint) and unit tests (Jest) also run in a Husky pre-commit hook and in GitHub Actions.
+3. **Build artifact.** The second job builds the Docker image. The Dockerfile has two stages: stage one installs dependencies and creates the optimized production bundle, and stage two copies only the built files into a small nginx image.
+4. **Smoke test.** The workflow starts the container on port 5575 and requests the page, so a broken image is caught before anyone runs it.
+5. **Continuous delivery.** The same image runs identically on any machine with Docker. Delivering a new version means building a new image and starting a new container, which removes "it works on my machine" problems.
+
+[![CI](https://github.com/kaneaxsyssalazar-design/Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/kaneaxsyssalazar-design/Portfolio/actions/workflows/ci.yml)
+
+## Built with
+
+React 18, TypeScript, styled-components, Docker, nginx, and my own component library from Assignments 12 and 13.
+
+## Author
+
+Kane Salazar. [GitHub](https://github.com/kaneaxsyssalazar-design) · [LinkedIn](https://www.linkedin.com/in/kane-salazar/)
