@@ -10,10 +10,10 @@ export default function Resources() {
     <section id="resources" className="section">
       <h2>Resources</h2>
       <div className="grid">
-        {resources.map(({ title, icon, summary, link }) => (
+        {resources.map(({ title, summary, link }) => (
           <article key={title} className="project">
             <Card
-              title={`${icon} ${title}`}
+              title={title}
               content={summary}
               backgroundColor="transparent"
               textColor={palette.navy}
