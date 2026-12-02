@@ -1,7 +1,7 @@
 export interface Project {
   title: string;
   description: string;
-  image: string;
+  image?: string;
   link: string;
   repo?: string;
   tech: string[];
@@ -29,7 +29,6 @@ export const projects: Project[] = [
     title: 'UI Component Library',
     description:
       'A reusable React and TypeScript component library with Storybook docs, Jest tests, and a CI pipeline that checks every commit.',
-    image: '/images/ui-library.png',
     link: 'https://github.com/kaneaxsyssalazar-design/Assignment-13',
     tech: ['React', 'TypeScript', 'styled-components', 'Storybook', 'Jest', 'Docker', 'GitHub Actions'],
   },
@@ -45,7 +44,7 @@ export const projects: Project[] = [
   {
     title: "Friend's Portfolio",
     description: 'A personal portfolio website designed and built for a friend.',
-    image: '/images/friend-portfolio.png',
+    image: '/images/kyouji.png',
     link: 'https://kyoujimori.netlify.app/',
     tech: ['HTML', 'CSS', 'JavaScript', 'Netlify'],
   },
@@ -61,7 +60,6 @@ export const projects: Project[] = [
     title: 'EventCam',
     description:
       'A disposable-camera app for events. Guests join with a code and get a limited number of photos, which stay hidden until the planner reveals them.',
-    image: '/images/eventcam.png',
     link: 'https://github.com/kaneaxsyssalazar-design/Eventcam',
     tech: ['React Native', 'Expo', 'React', 'Vite', 'Supabase', 'SQL'],
   },
